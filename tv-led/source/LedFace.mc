@@ -25,6 +25,7 @@ class LedFace extends WatchUi.WatchFace {
     var size as Number = 100;
     var heightPercent as Number = 100;
     var strip as Graphics.BufferedBitmap?;
+    var tryStrip as Boolean = false;
     var brightImage as Graphics.BufferedBitmap?;
     var tryBrightImage as Boolean = true;
     var restMask as Graphics.BitmapReference?;
@@ -63,14 +64,7 @@ class LedFace extends WatchUi.WatchFace {
         if (color != ink || (size == 100 && heightPercent == 100)) { strip = null; }
         ink = color;
         dimInk = (ink >> 1) & 0x7F7F7F;
-        if (strip == null && (size != 100 || heightPercent != 100)) {
-            try {
-                strip = Graphics.createBufferedBitmap({:width => STRIP_W, :height => STRIP_H,
-                    :palette => [Graphics.COLOR_BLACK, ink, dimInk]}).get() as Graphics.BufferedBitmap?;
-            } catch (error instanceof Graphics.OutOfGraphicsMemoryException) {
-                // Keep a readable native clock if the graphics pool is temporarily full.
-            }
-        }
+        tryStrip = strip == null && (size != 100 || heightPercent != 100);
         interval = chosenInterval();
     }
 
@@ -86,6 +80,15 @@ class LedFace extends WatchUi.WatchFace {
 
     function onUpdate(dc as Graphics.Dc) as Void {
         if (mode == System.DISPLAY_MODE_OFF) { return; }
+        if (tryStrip) {
+            tryStrip = false;
+            try {
+                strip = Graphics.createBufferedBitmap({:width => STRIP_W, :height => STRIP_H,
+                    :palette => [Graphics.COLOR_BLACK, ink, dimInk]}).get() as Graphics.BufferedBitmap?;
+            } catch (error instanceof Graphics.OutOfGraphicsMemoryException) {
+                // Keep a readable native clock if the graphics pool is temporarily full.
+            }
+        }
         var dim = mode == System.DISPLAY_MODE_LOW_POWER;
         var font = dim && strip == null ? dimFont : brightFont;
         var tick = dim || interval == 1 ? 0 : System.getTimer();

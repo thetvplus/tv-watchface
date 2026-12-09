@@ -1,6 +1,6 @@
 # tv-led
 
-v1.1.0 · Forerunner 265S · [返回表盘目录](../)
+v1.1.1 · Forerunner 265S · [返回表盘目录](../)
 
 Forerunner 265S 的七段 LED 表盘。纯黑底上只有一行时间，数字由三条横段和四条竖段组合而成，默认使用 70 年代电子表的红色。时间制式跟随手表。
 
@@ -14,9 +14,11 @@ Forerunner 265S 的七段 LED 表盘。纯黑底上只有一行时间，数字�
 
 ## 安装与更新
 
-下载 [TVLED.prg](https://github.com/thetvplus/tv-watchface/releases/download/tv-led-v1.1.0/TVLED.prg)。
+下载 [TVLED.prg](https://github.com/thetvplus/tv-watchface/releases/download/tv-led-v1.1.1/TVLED.prg)。
 
 [USB 安装](../README.md#install) · [覆盖更新](../README.md#update) · [卸载](../README.md#uninstall)
+
+v1.1.1 在首次绘制自定义尺寸时才分配字图缓冲，减少关屏时更新设置的图形内存开销。
 
 ## 表盘设置
 

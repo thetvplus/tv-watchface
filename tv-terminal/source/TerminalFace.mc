@@ -203,8 +203,10 @@ class TerminalFace extends WatchUi.WatchFace {
         mode = newMode;
         nextCheck = null;
         pulseTick = null;
-        if (mode == System.DISPLAY_MODE_HIGH_POWER && !(Application.AppBase has :onDeviceSettingChanged)) {
-            loadSettings();
+        if (mode == System.DISPLAY_MODE_HIGH_POWER) {
+            // The local clock can change while the UTC minute stays the same.
+            shownMinute = -1;
+            if (!(Application.AppBase has :onDeviceSettingChanged)) { loadSettings(); }
         }
         requestVisibleUpdate();
     }
@@ -271,16 +273,21 @@ class TerminalFace extends WatchUi.WatchFace {
         if (minute != shownMinute) {
             shownMinute = minute;
             var date = Gregorian.info(now, Time.FORMAT_SHORT);
-            timeText = terminalTime(date.hour, date.min, use24);
-            periodText = use24 ? "" : meridiem(date.hour);
+            var time = terminalTime(date.hour, date.min, use24);
+            var period = use24 ? "" : meridiem(date.hour);
+            if (!timeText.equals(time) || !periodText.equals(period)) {
+                timeText = time;
+                periodText = period;
+                dirty = true;
+            }
             var month = date.month as Number;
             var day = date.year * 10000 + month * 100 + date.day;
             if (day != localDay) {
                 dateText = WEEKDAYS[(date.day_of_week as Number) - 1] + " " + month.format("%02d") + "-" + date.day.format("%02d");
                 localDay = day;
                 sampledSecond = -1;
+                dirty = true;
             }
-            dirty = true;
         }
         var untilSample = sampleInterval - (second - sampledSecond);
         if (sampledSecond < 0 || second < sampledSecond || untilSample <= 0) {

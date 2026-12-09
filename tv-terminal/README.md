@@ -1,6 +1,6 @@
 # tv-terminal
 
-v1.0.2 · Forerunner 265S · [返回表盘目录](../)
+v1.0.3 · Forerunner 265S · [返回表盘目录](../)
 
 Forerunner 265S 的 80 年代终端表盘。时间用带扫描线的点阵数字，日期、电量和读数用实心等宽字。
 
@@ -14,9 +14,11 @@ Forerunner 265S 的 80 年代终端表盘。时间用带扫描线的点阵数字
 
 ## 安装与更新
 
-下载 [TVTERM.prg](https://github.com/thetvplus/tv-watchface/releases/download/tv-terminal-v1.0.2/TVTERM.prg)。
+下载 [TVTERM.prg](https://github.com/thetvplus/tv-watchface/releases/download/tv-terminal-v1.0.3/TVTERM.prg)。
 
 [USB 安装](../README.md#install) · [覆盖更新](../README.md#update) · [卸载](../README.md#uninstall)
+
+v1.0.3 在抬腕时重新读取本地时间，使同一分钟内的时区切换也能生效。时间和日期相同时继续复用画面缓存。
 
 v1.0.2 缩小亮屏缓存，调整三行顺序时复用已取读数。v1.0.1 修正非整分抬腕后的采样间隔和历史心率过期时机，减少亮屏重绘及设置切换时的重复取数。覆盖安装可沿用 v1.0.0 的设置。
 
